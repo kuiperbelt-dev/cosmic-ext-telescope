@@ -1,0 +1,46 @@
+[package]
+name = "telescope-mac"
+description = "A session with a Mac in its High Performance screen sharing mode."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+telescope-session.workspace = true
+telescope-sound.workspace = true
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+# The HEVC decoder is opened at run time.
+libloading = "0.8"
+# The control connection: Apple's SRP sign-in and its encrypted records.
+aes = "0.8"
+cbc = "0.1"
+cipher = "0.4"
+num-bigint = "0.4"
+pbkdf2 = "0.12"
+rand = "0.8"
+rsa = "0.9"
+sha1 = "0.10"
+sha2 = "0.10"
+# Media: SRTP, and the offers, which are property lists with compressed protobuf inside.
+ctr = "0.9"
+hmac = "0.12"
+flate2 = "1"
+plist = "1"
+# Pictures from the Mac's clipboard come as TIFF.
+image = { version = "0.25", default-features = false, features = ["png", "tiff"] }
+uuid = { version = "1", features = ["v4"] }
+socket2 = { version = "0.6", features = ["all"] }
+
+[features]
+# The test of a whole session, which needs the decoder library and `ffmpeg`: `just test-mac`.
+stand-in = []
+
+[[test]]
+name = "session"
+required-features = ["stand-in"]
+
+[dev-dependencies]
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

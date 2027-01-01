@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Telescope
+GenericName=Remote desktop client
+Comment=Remote desktop client for Windows PCs, Macs and Linux
+Keywords=remote desktop;rdp;vnc;screen sharing;windows;mac;
+Exec=cosmic-ext-telescope
+Icon=dev.kuiperbelt.Telescope
+Terminal=false
+Categories=Network;RemoteAccess;
+StartupNotify=true

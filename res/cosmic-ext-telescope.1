@@ -1,0 +1,18 @@
+.TH COSMIC\-EXT\-TELESCOPE 1 "" "cosmic-ext-telescope 0.1.0"
+.SH NAME
+cosmic\-ext\-telescope \- remote desktop client for Windows PCs, Macs and Linux computers
+.SH SYNOPSIS
+.B cosmic\-ext\-telescope
+.RB [ \-\-version | \-\-help ]
+.SH DESCRIPTION
+Opens the list of computers. Starting it again brings that window to the front.
+.P
+While connected, Super, Alt+Tab and the like act on this computer. In full screen, or with the switch at the top of
+the window, they go to the other computer. Ctrl+Alt+Esc takes them back. Ctrl+Alt+Enter enters and leaves full screen.
+.SH FILES
+.TP
+.I ~/.config/cosmic\-ext\-telescope/computers.ron
+The saved computers. Passwords are not in it: they are in the keyring.
+.TP
+.I ~/.cache/cosmic\-ext\-telescope
+The pictures on the cards. View, Show last pictures turns them off and removes them.

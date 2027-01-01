@@ -1,0 +1,42 @@
+[package]
+name = "telescope-rdp"
+description = "A session with Windows and other RDP computers, on IronRDP."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+telescope-session.workspace = true
+ironrdp-blocking = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a" }
+ironrdp-cliprdr = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a" }
+ironrdp-cliprdr-format = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a" }
+ironrdp-connector = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a" }
+ironrdp-core = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a" }
+ironrdp-displaycontrol = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a" }
+ironrdp-dvc = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a" }
+ironrdp-egfx = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a" }
+ironrdp-graphics = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a" }
+ironrdp-pdu = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a" }
+ironrdp-rdpdr = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a" }
+ironrdp-rdpsnd = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a" }
+ironrdp-session = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a" }
+telescope-sound.workspace = true
+# Bindings for the system's OpenH264, loaded at run time. Without their `source` feature no codec is
+# built in. The releases accepted in h264.rs are checked against this version's headers.
+openh264 = { version = "=0.9.10", default-features = false, features = ["libloading"] }
+openh264-sys2 = { version = "=0.9.10", default-features = false, features = ["libloading"] }
+png = "0.18"
+sspi = { version = "0.24", features = ["network_client"] }
+tokio-rustls = "0.26"
+x509-cert = { version = "0.3", default-features = false, features = ["std"] }
+sha2 = "0.10"
+tracing = "0.1"
+
+[dev-dependencies]
+ironrdp-server = { git = "https://github.com/Devolutions/IronRDP", rev = "10222b64064bcb46bfbb3357a1b23e01885a151a", features = ["helper"] }
+async-trait = "0.1"
+rcgen = "0.14"
+rpassword = "7"
+tokio = { version = "1", features = ["macros", "net", "rt", "sync", "time"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

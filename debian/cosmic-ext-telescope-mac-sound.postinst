@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+    echo "Compiling the decoder for a Mac's sound"
+    /usr/lib/cosmic-ext-telescope/build-mac-sound ||
+        echo "That did not work, so a Mac stays silent in Telescope. To try again: sudo dpkg-reconfigure cosmic-ext-telescope-mac-sound" >&2
+fi
+#DEBHELPER#

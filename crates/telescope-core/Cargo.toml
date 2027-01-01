@@ -1,0 +1,26 @@
+[package]
+name = "telescope-core"
+description = "The list of computers, finding them, what they offer, passwords and trusted certificates."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+telescope-session.workspace = true
+futures-util = "0.3"
+getrandom = "0.3"
+if-addrs = "0.15"
+libc = "0.2"
+# Only when Avahi does not run.
+mdns-sd = "0.21"
+png = "0.18"
+ron = "0.12"
+secret-service = { version = "6", features = ["crypto-rust"] }
+serde = { version = "1", features = ["derive"] }
+zbus = "6"
+zeroize = "1.8"
+zruntime = "0.2"
+
+[dev-dependencies]
+tempfile = "3"

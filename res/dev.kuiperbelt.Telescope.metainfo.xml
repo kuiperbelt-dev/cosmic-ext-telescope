@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<component type="desktop-application">
+  <id>dev.kuiperbelt.Telescope</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-only</project_license>
+
+  <name>Telescope</name>
+  <summary>Remote desktop client for Windows PCs, Macs and Linux</summary>
+
+  <developer id="dev.kuiperbelt">
+    <name>Kuiperbelt</name>
+  </developer>
+
+  <description>
+    <p>
+      A remote desktop client for Windows PCs, Macs and Linux computers. It connects with Remote Desktop (RDP), VNC,
+      or a Mac's High Performance mode.
+    </p>
+    <ul>
+      <li>Keeps your computers as cards, with a picture of each screen as you left it</li>
+      <li>Finds computers on your network</li>
+      <li>Wakes a sleeping computer and connects</li>
+    </ul>
+  </description>
+
+  <url type="homepage">https://kuiperbelt.dev/telescope/</url>
+  <url type="bugtracker">https://github.com/kuiperbelt-dev/cosmic-ext-telescope/issues</url>
+  <url type="vcs-browser">https://github.com/kuiperbelt-dev/cosmic-ext-telescope</url>
+
+  <launchable type="desktop-id">dev.kuiperbelt.Telescope.desktop</launchable>
+  <provides>
+    <binary>cosmic-ext-telescope</binary>
+  </provides>
+
+  <content_rating type="oars-1.1"/>
+
+  <requires>
+    <display_length compare="ge">400</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+
+  <releases>
+    <release version="0.1.0" date="2027-01-01">
+      <description>
+        <p>First release.</p>
+        <ul>
+          <li>Connects to Windows PCs and other computers with Remote Desktop (RDP), with sound and in H.264 where your system has the OpenH264 library</li>
+          <li>Connects to Linux computers, Macs and others that share their screen with VNC, and asks before an unencrypted connection</li>
+          <li>Shows a Mac in its High Performance mode where cosmic-ext-telescope-mac is installed: a faster, encrypted picture that fits your window. With cosmic-ext-telescope-mac-sound, you hear it too</li>
+          <li>Keeps your computers as cards with a picture of each screen, and lists the ones found on your network</li>
+          <li>Fits the other computer's desktop to your window, and remembers the window's size</li>
+          <li>Copies text and pictures between the computers, and text over VNC</li>
+          <li>Sends Super, Alt+Tab and the like to the other computer when you want it to, and uses the keyboard layout you use here</li>
+          <li>Wakes a sleeping computer and connects, and says so if it does not wake up</li>
+          <li>Connects again by itself when the network drops</li>
+          <li>Asks before it trusts a computer the first time, says how to check that it is the right one, and stops if its certificate changes</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

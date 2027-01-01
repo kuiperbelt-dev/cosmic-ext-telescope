@@ -1,0 +1,59 @@
+Source: cosmic-ext-telescope
+Section: net
+Priority: optional
+Maintainer: Preston Brown <7024735+prestonbrown@users.noreply.github.com>
+Build-Depends:
+    debhelper-compat (=13),
+    curl,
+    just (>= 1.13),
+    libasound2-dev,
+    libavcodec-dev,
+    libavutil-dev,
+    libclang-dev,
+    libssl-dev,
+    libwayland-dev,
+    libxkbcommon-dev,
+    pkg-config,
+    rust-all,
+Standards-Version: 4.6.2
+Homepage: https://github.com/kuiperbelt-dev/cosmic-ext-telescope
+Rules-Requires-Root: no
+
+Package: cosmic-ext-telescope
+Architecture: amd64 arm64
+Depends: ${misc:Depends}, ${shlibs:Depends}, libwayland-client0, libxkbcommon0
+Recommends: gnome-keyring, libopenh264-8 | libopenh264-7
+Suggests: cosmic-ext-telescope-mac
+Description: Remote desktop client for the COSMIC(TM) desktop
+ A remote desktop client for Windows PCs, Macs and Linux computers. It shows
+ and controls their screens over Remote Desktop (RDP) or VNC, with the
+ clipboard in both directions and, over Remote Desktop, their sound.
+ .
+ The package contains no H.264 decoder. When the system's OpenH264 library is
+ installed, Telescope uses it for H.264 pictures from Remote Desktop.
+
+Package: cosmic-ext-telescope-mac
+Architecture: amd64 arm64
+Depends: ${misc:Depends}, libc6 (>= 2.39),
+         libavcodec60 | libavcodec61 | libavcodec62,
+         cosmic-ext-telescope (= ${binary:Version})
+Recommends: libfdk-aac2t64 | cosmic-ext-telescope-mac-sound
+Description: High Performance screen sharing with Macs, for Telescope
+ With this package Telescope connects to a Mac in its High Performance screen
+ sharing mode: a faster picture over an encrypted connection. The Mac needs
+ Apple silicon and macOS 14 or later.
+ .
+ It decodes HEVC pictures with the system's FFmpeg.
+
+Package: cosmic-ext-telescope-mac-sound
+Architecture: all
+Depends: ${misc:Depends}, g++
+Enhances: cosmic-ext-telescope-mac
+Description: Sound from Macs in High Performance screen sharing, for Telescope
+ A Mac sends its sound as AAC-ELD with SBR, which Ubuntu's own libfdk-aac
+ leaves out. This package holds the unchanged source of the Fraunhofer FDK AAC
+ library and compiles its decoder on this computer when it is installed, for
+ Telescope only. That takes a few seconds on most computers.
+ .
+ The library's license gives no patent license. Whether you need one depends on
+ where you live and what you use it for.

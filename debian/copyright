@@ -1,0 +1,42 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: cosmic-ext-telescope
+Upstream-Contact: Preston Brown <7024735+prestonbrown@users.noreply.github.com>
+Comment:
+ The program contains no H.264 decoder. It loads the system's OpenH264 library,
+ when there is one, through the openh264 and openh264-sys2 Rust bindings
+ (BSD-2-Clause, Ralf Biedert and contributors), without their bundled source.
+
+Files: *
+Copyright: 2026 Preston Brown <7024735+prestonbrown@users.noreply.github.com>
+License: AGPL-3.0
+ This program is free software: you can redistribute it and/or modify it
+ under the terms of the GNU Affero General Public License, version 3, as
+ published by the Free Software Foundation.
+ .
+ The full text is in the file LICENSE of the source.
+
+Files: fdk-aac.tar.gz
+Copyright: 1995-2018 Fraunhofer-Gesellschaft zur Foerderung der angewandten Forschung e.V.
+Comment:
+ Not in the source: the package build fetches the unchanged release 2.0.3 from
+ https://sourceforge.net/projects/opencore-amr/ and puts it into
+ cosmic-ext-telescope-mac-sound, which is not linked with the program.
+License: FDK-AAC
+ The Software License for The Fraunhofer FDK AAC Codec Library for Android. Its
+ complete text is in the file NOTICE beside this one and in the source. It
+ grants no patent license.
+
+Files: crates/telescope-mac/src/proto/* crates/telescope-mac/src/rtp/*
+ crates/telescope-mac/src/session/* crates/telescope-mac/src/sound/*
+ crates/telescope-mac/tests/vectors.rs crates/telescope-hevc/build.rs
+ crates/telescope-hevc/src/decoder.rs crates/telescope-hevc/src/ffi.rs
+Copyright: the pippin contributors, https://github.com/jonesy827/pippin
+ 2026 Preston Brown <7024735+prestonbrown@users.noreply.github.com>
+Comment: Ported from pippin, commit f8e5454.
+License: AGPL-3.0+
+ This program is free software: you can redistribute it and/or modify it
+ under the terms of the GNU Affero General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or (at your
+ option) any later version.
+ .
+ The full text is in the file LICENSE of the source.

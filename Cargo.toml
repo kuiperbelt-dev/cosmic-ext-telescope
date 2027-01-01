@@ -1,0 +1,62 @@
+[workspace]
+resolver = "3"
+members = ["crates/telescope-session", "crates/telescope-rdp", "crates/telescope-core", "crates/telescope-view", "crates/telescope-vnc", "crates/telescope-mac", "crates/telescope-hevc", "crates/telescope-sound"]
+# All but telescope-hevc, which needs FFmpeg's development files.
+default-members = [".", "crates/telescope-session", "crates/telescope-rdp", "crates/telescope-core", "crates/telescope-view", "crates/telescope-vnc", "crates/telescope-mac", "crates/telescope-sound"]
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+
+[workspace.dependencies]
+cosmic-ext-new-id = { path = "vendor/cosmic-ext-parts/new-id" }
+telescope-session = { path = "crates/telescope-session" }
+telescope-sound = { path = "crates/telescope-sound" }
+
+[package]
+name = "cosmic-ext-telescope"
+description = "Remote desktop client for the COSMIC desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+telescope-core = { path = "crates/telescope-core" }
+telescope-session.workspace = true
+telescope-mac = { path = "crates/telescope-mac" }
+telescope-rdp = { path = "crates/telescope-rdp" }
+telescope-vnc = { path = "crates/telescope-vnc" }
+telescope-view = { path = "crates/telescope-view" }
+cosmic-ext-log = { path = "vendor/cosmic-ext-parts/log" }
+# Passes the RDP crate's events on to the system log.
+tracing = "0.1"
+# Menus, drawer and empty page, the same in every one of the apps.
+cosmic-ext-parts = { path = "vendor/cosmic-ext-parts" }
+# wgpu draws the other computer's picture.
+libcosmic = { git = "https://github.com/pop-os/libcosmic.git", default-features = false, features = ["about", "winit", "wayland", "tokio", "wgpu", "multi-window", "single-instance"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+i18n-embed = { version = "0.16", features = ["fluent-system", "desktop-requester"] }
+i18n-embed-fl = "0.10"
+rust-embed = "8"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["rt", "time"] }
+zeroize = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+debug = 1
+
+# Decoding and copying pictures is too slow to try unoptimized.
+[profile.dev.package."*"]
+opt-level = 3
+[profile.dev.package.telescope-rdp]
+opt-level = 2
+[profile.dev.package.telescope-vnc]
+opt-level = 2
+[profile.dev.package.telescope-view]
+opt-level = 2

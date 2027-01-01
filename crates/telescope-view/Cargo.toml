@@ -1,0 +1,15 @@
+[package]
+name = "telescope-view"
+description = "The widget that shows a session and sends it the pointer and keys."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+telescope-session.workspace = true
+libcosmic = { git = "https://github.com/pop-os/libcosmic.git", default-features = false, features = ["winit", "wayland", "tokio", "wgpu", "multi-window"] }
+rustix = { version = "1", features = ["event", "fs", "pipe"] }
+wayland-backend = { version = "0.3", features = ["client_system"] }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging", "unstable"] }

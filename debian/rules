@@ -1,0 +1,27 @@
+#!/usr/bin/make -f
+
+APP = debian/cosmic-ext-telescope
+
+%:
+	dh $@
+
+override_dh_auto_clean:
+
+# With the libraries of tools/build-hevc.sh the Mac package fits every system it is offered for; without them,
+# only the one it is built on.
+override_dh_auto_build:
+	just build-release
+	test -d target/hevc || just build-mac
+	tools/fdk-aac.sh target/fdk-aac.tar.gz
+	tar -xzOf target/fdk-aac.tar.gz fdk-aac-2.0.3/NOTICE > target/fdk-aac-NOTICE
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	just rootdir=$(APP) install
+	if test -d target/hevc; then just rootdir=$(APP)-mac install-mac-all; else just rootdir=$(APP)-mac install-mac; fi
+	just rootdir=$(APP)-mac-sound install-mac-sound
+
+# Each of the Mac libraries needs another FFmpeg, and one is enough: debian/control names them.
+override_dh_shlibdeps:
+	dh_shlibdeps -Xlibtelescope_hevc

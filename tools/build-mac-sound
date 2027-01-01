@@ -1,0 +1,24 @@
+#!/bin/sh
+# Compiles the decoder of the Fraunhofer FDK AAC library for a Mac's sound, from the source that came with
+# this package. The package runs it when it is installed: build-mac-sound
+set -eu
+source=/usr/share/cosmic-ext-telescope/fdk-aac.tar.gz
+library=/usr/lib/cosmic-ext-telescope/libfdk-aac.so.2
+stamp=$library.source
+sum=$(sha256sum "$source" "$0" | cut -d' ' -f1)
+# An update of the package with the same source keeps what is there.
+if [ -f "$library" ] && [ "$(cat "$stamp" 2>/dev/null)" = "$sum" ]; then exit 0; fi
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+tar -xzf "$source" -C "$work" --strip-components=1 --no-same-owner
+cd "$work"
+parts="libAACdec libFDK libSYS libArithCoding libMpegTPDec libSBRdec libPCMutils libDRCdec libSACdec"
+include=
+for part in $parts; do include="$include -I$part/include"; done
+for part in $parts; do ls "$part"/src/*.cpp; done |
+    xargs -P "$(nproc)" -I{} sh -c 'g++ -c -fPIC -O2 -w -Wno-narrowing '"$include"' "$1" -o "$(basename "$1" .cpp).o"' sh {}
+g++ -shared -Wl,-soname,libfdk-aac.so.2 -Wl,-z,relro,-z,now -o new.so ./*.o
+strip --strip-unneeded new.so
+install -m 0644 new.so "$library.new"
+mv -f "$library.new" "$library"
+echo "$sum" > "$stamp"

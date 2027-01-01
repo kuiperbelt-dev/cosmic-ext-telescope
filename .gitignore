@@ -1,0 +1,13 @@
+/target
+/.worktrees
+/dist
+.cargo/
+.cargo-vendor/
+debian/cosmic-ext-telescope/
+debian/cosmic-ext-telescope-mac/
+debian/cosmic-ext-telescope-mac-sound/
+debian/.debhelper/
+debian/files
+debian/*.substvars
+debian/debhelper-build-stamp
+__pycache__/

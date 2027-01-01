@@ -1,0 +1,23 @@
+[package]
+name = "telescope-vnc"
+description = "A session with Macs, Linux and other computers that share their screen with VNC (RFB)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+telescope-session.workspace = true
+# TLS, with and without a certificate, and the arithmetic of Apple's sign-in.
+openssl = "0.10"
+# VNC's password scheme.
+des = "0.9"
+flate2 = "1"
+zune-jpeg = "0.5"
+getrandom = "0.3"
+tracing = "0.1"
+
+[dev-dependencies]
+rpassword = "7"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+png = "0.18"

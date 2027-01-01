@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = deconfigure ]; then
+    rm -f /usr/lib/cosmic-ext-telescope/libfdk-aac.so.2 /usr/lib/cosmic-ext-telescope/libfdk-aac.so.2.source
+fi
+#DEBHELPER#
