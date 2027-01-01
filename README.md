@@ -29,7 +29,7 @@ For a Mac with Apple silicon and macOS 14 or later, also install the High Perfor
 sudo apt install cosmic-ext-telescope-mac
 ```
 
-For the Mac's sound, that also installs `cosmic-ext-telescope-mac-sound`. Ubuntu's own sound library leaves out a part the Mac needs, so this package compiles a full one on your computer, with the compiler it brings along. It takes a few seconds. If you don't need the sound, add `--no-install-recommends`.
+For the Mac's sound, that also installs `cosmic-ext-telescope-mac-sound`. Ubuntu's own sound library leaves out a part the Mac needs, so this package compiles a full one on your computer, with the compiler it brings along. It takes a few seconds. If you don't need the sound, add `--no-install-recommends`. If it was left out, which can happen while Ubuntu has updates waiting, install `cosmic-ext-telescope-mac-sound` by name.
 
 If you'd rather not add my source, download the `.deb` files from the [releases page](https://github.com/kuiperbelt-dev/cosmic-ext-telescope/releases), open a terminal in the folder they're in, and run:
 
