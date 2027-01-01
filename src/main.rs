@@ -31,10 +31,10 @@ const USAGE: &str = "usage: cosmic-ext-telescope [--version | --help]";
 fn main() {
     cosmic_ext_log::start("cosmic-ext-telescope", env!("CARGO_PKG_VERSION"));
     log::relay();
-    let args: Vec<std::ffi::OsString> = std::env::args_os().skip(1).collect();
     #[cfg_attr(not(debug_assertions), allow(unused_mut))]
     let mut demo: Option<&str> = None;
-    for arg in &args {
+    let arg = std::env::args_os().nth(1);
+    if let Some(arg) = &arg {
         match arg.to_str() {
             Some("--version" | "-V") => {
                 answer!("cosmic-ext-telescope {}", env!("CARGO_PKG_VERSION"));

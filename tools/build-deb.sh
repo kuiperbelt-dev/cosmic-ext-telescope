@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the .deb on Ubuntu 24.04 and leaves it in dist/. The release workflow and the
-# container check in tools/check-deb-local.sh both run this, so a package built on a
+# container check in tools/check-deb.sh both use this, so a package built on a
 # developer machine (newer glibc) is never what ships.
 # Needs root or sudo, and a Rust toolchain new enough for edition 2024 on PATH.
 # Run tools/build-hevc.sh first: the Mac package then fits each FFmpeg and not only this system's.
@@ -16,7 +16,7 @@ SUDO=""
 # and dpkg-buildpackage runs with -d.
 $SUDO apt-get update
 $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-    build-essential ca-certificates debhelper dpkg-dev fakeroot git just \
+    build-essential ca-certificates dbus-daemon debhelper dpkg-dev fakeroot git just \
     curl libasound2-dev libclang-dev libssl-dev libwayland-dev libxkbcommon-dev pkg-config
 
 [ "${1:-}" != deps ] || exit 0

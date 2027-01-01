@@ -1325,7 +1325,6 @@ dependencies = [
 name = "cosmic-ext-telescope"
 version = "0.1.0"
 dependencies = [
- "chrono",
  "cosmic-ext-log",
  "cosmic-ext-parts",
  "i18n-embed",

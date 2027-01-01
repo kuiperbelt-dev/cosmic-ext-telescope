@@ -37,7 +37,6 @@ tracing = "0.1"
 cosmic-ext-parts = { path = "vendor/cosmic-ext-parts" }
 # wgpu draws the other computer's picture.
 libcosmic = { git = "https://github.com/pop-os/libcosmic.git", default-features = false, features = ["about", "winit", "wayland", "tokio", "wgpu", "multi-window", "single-instance"] }
-chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
 i18n-embed = { version = "0.16", features = ["fluent-system", "desktop-requester"] }
 i18n-embed-fl = "0.10"
 rust-embed = "8"
