@@ -68,7 +68,8 @@ Telescope asks before it connects without encryption. Others on the network coul
 
 ![A session, with the size of the picture, its format and its speed](images/session.png)
 
-The other computer's desktop takes the size of your window where that computer allows it. The buttons at the top:
+The other computer's desktop takes the size of your window where that computer allows it. Telescope remembers the
+window's size. The buttons at the top:
 
 - **Size**: match the window, fit the whole desktop into it, or show it in its actual size. **Send Ctrl+Alt+Del** is
   here too.
@@ -85,6 +86,8 @@ What you type goes to the other computer. Shortcuts such as Super and Alt+Tab ac
 **Send all keys** at the top. In full screen it is on by itself.
 
 **Ctrl+Alt+Esc** always takes your shortcuts back.
+
+The keyboard layout you use on this computer is used on the other one too.
 
 On a Mac, Super is Command and Alt is Option.
 
